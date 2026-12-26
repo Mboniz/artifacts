@@ -134,7 +134,7 @@ const W=[
 [14,'Carico',[[1,'easy',10],[3,'easy',10],[6,'lungo',33]]],
 [15,'Tapering',[[1,'easy',10],[3,'tempo',10],[5,'easy',13],[6,'easy',13]]],
 [16,'Tapering',[[1,'easy',8],[3,'tempo',8],[6,'easy',13]]],
-[17,'Gara',[[1,'easy',6],[4,'easy',6],[5,'shake',0],[6,'gara',42.2]]]];
+[17,'Gara',[[1,'easy',6],[3,'easy',6],[5,'shake',0],[6,'gara',42.2]]]];
 const BASE={};
 W.forEach(([n,,r],w)=>r.forEach(([d,type,km],i)=>{const id=`w${n}-${i+1}`;BASE[id]={id,date:iso(w*7+d),type,km,done:id==='w6-1',removed:false}}));
 let saved={},pend={},db=null,ready=false,undo=null,ed=null,tt;
