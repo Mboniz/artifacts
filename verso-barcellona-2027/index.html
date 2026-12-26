@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verso Barcellona 2027</title>
+<meta name="claude:search" content="Piano di allenamento per la maratona di Barcellona del 14 marzo 2027, settimana per settimana. Ogni giorno è una casella con una corsa o il riposo; si toccano le corse per spostarle, cambiare i chilometri o segnarle come fatte. In alto un grafico giallo con i chilometri totali di ogni settimana. Training plan tracker, running calendar.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="robots" content="noai, noimageai">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#ffc933" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f2b90f" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17152b);--ink:light-dark(#1c1a3a,#f4f1ff);--soft:light-dark(#5d5a78,#b3aecd);--line:light-dark(#dedce8,#38355a);--rest:light-dark(#f5f4f8,#211f3b);--hero:light-dark(#ffc933,#f2b90f);--hi:#1c1a3a;--red:light-dark(#d3261f,#ff6a5e);
+--easy:light-dark(#2f7d1f,#8fdc6e);--tempo:light-dark(#a85a00,#ffb14d);--rip:light-dark(#c8321c,#ff8770);--test:light-dark(#b3204f,#ff83a8);--lungo:light-dark(#6a3aa8,#c39bff);--gara:light-dark(#d3261f,#ff6a5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Gabarito,Figtree,sans-serif;line-height:1.05;margin:0}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid light-dark(#2b3fd6,#9fb0ff);outline-offset:2px}
+.band{padding-inline:max(4vw,16px)}.in{max-width:1180px;margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--hero);color:var(--hi);padding-block:clamp(20px,3.5vw,40px) 0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
+h1{font-size:clamp(32px,5.4vw,52px);font-weight:800}
+.top p{font-weight:500;margin-top:6px}
+.count{display:flex;gap:28px}.count b{display:block;font-size:34px;font-weight:800}
+#bars{display:flex;align-items:end;gap:clamp(4px,1vw,12px);height:clamp(190px,27vw,280px);margin-top:22px}
+#bars a{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;text-align:center;color:inherit;text-decoration:none;font-weight:700;font-size:14px;line-height:1.35}
+#bars i{display:block;background:var(--hi)}
+#bars i:first-of-type{border-radius:5px 5px 0 0}
+#bars .low i{background:#8a6a13}
+#bars i.g{background:#d3261f}
+#bars small{background:var(--hi);color:#fff;font-size:13px;font-weight:600;padding:5px 0;margin-inline:calc(clamp(4px,1vw,12px)/-2)}
+#check{background:var(--hi);color:#fff;padding-block:14px}
+#check p{max-width:80ch}
+</style>
+<header class="band"><div class="in">
+<div class="top"><div><h1>Verso Barcellona</h1><p>Maratona, domenica 14 marzo 2027</p></div>
+<div class="count"><span><b class="num" id="days">–</b>giorni alla gara</span><span><b class="num" id="kmdone">–</b>km fatti</span></div></div>
+<div id="bars" aria-label="Chilometri per settimana"></div>
+</div></header>
+<div id="check" class="band"><div class="in"><p id="verdict" role="status"></p></div></div>
+
+<style>
+main{padding-block:8px 40px}
+.tip{color:var(--soft);font-size:15px;padding-top:12px}
+.wk{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;padding-block:20px;border-bottom:1px solid var(--line)}
+.wk h2{font-size:22px;font-weight:700}
+.wk .d{color:var(--soft);font-size:15px}
+.wk .t{font-size:30px;font-weight:800;margin-top:6px}.wk .t small{font:500 15px Figtree,sans-serif;color:var(--soft)}
+.wk .warn{color:var(--red);font-weight:600;font-size:14px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{display:flex;flex-direction:column;gap:4px}
+.day>span{font-size:14px;color:var(--soft);text-align:center;white-space:nowrap}
+.today>span{color:var(--bg);background:var(--ink);border-radius:6px;font-weight:700}
+.slot{flex:1;min-height:84px;width:100%;border:0;border-radius:10px;background:var(--rest);color:var(--soft);padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:1.25}
+.slot b{font:700 24px/1.1 Gabarito,sans-serif}
+.run{background:color-mix(in srgb,var(--c) 15%,var(--bg));color:var(--c);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--c)}
+.run.done{background:var(--c);color:var(--bg)}
+.over{outline:3px dashed var(--ink);outline-offset:1px}
+footer{padding-block:0 40px;color:var(--soft);font-size:15px}
+.btn{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:none;padding:8px 14px;font-weight:600}
+footer .btn{margin-top:14px}
+@media(max-width:820px){.wk{grid-template-columns:minmax(0,1fr);gap:10px}.hd{display:grid;grid-template-columns:1fr auto;align-items:end}.hd .t{margin:0;text-align:right;grid-area:1/2/3/3}}
+@media(max-width:600px){.days{gap:4px}.slot{min-height:68px;padding:6px 0;font-size:13px;letter-spacing:-.02em;border-radius:8px}.slot b{font-size:19px}.day>span{font-size:13px}}
+@media(max-width:374px){main.band{padding-inline:12px}.days{gap:3px}.slot{font-size:12px;letter-spacing:-.04em}.day>span{white-space:normal;word-spacing:100px;line-height:1.2}.pick button{padding:0;font-size:13px;letter-spacing:-.03em}}
+</style>
+<main class="band"><p class="in tip">Tocca una corsa per segnarla come fatta, spostarla o cambiare i chilometri. Tocca un riposo per aggiungere una corsa.</p><div class="in" id="weeks"></div></main>
+<footer class="band"><div class="in"><p id="sync"></p><button class="btn" id="reset">Riporta tutto al piano di partenza</button></div></footer>
+
+<style>
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 24px));padding:22px;box-shadow:0 20px 60px #0007}
+dialog::backdrop{background:#1c1a3a99}
+dialog h2{font-size:26px;font-weight:700}
+dialog label,.lab{display:block;font-weight:600;margin:16px 0 6px}
+.pick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.pick button{min-height:52px;border:1.5px solid var(--line);border-radius:9px;background:none;padding:2px;font-size:14px;line-height:1.2}
+.pick [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.pick button:disabled{opacity:.35;cursor:default}
+.km{display:grid;grid-template-columns:52px 1fr 52px;gap:8px}
+.km input,dialog select,dialog [type=date]{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 12px;font-size:16px}
+.km input{text-align:center;font:700 24px Gabarito,sans-serif}.km button{font-size:24px;padding:0}
+.btn[hidden]{display:none}
+.hint{color:var(--soft);font-size:14px;margin-top:6px}
+.act{display:flex;gap:8px;position:sticky;bottom:-22px;margin:20px -22px -22px;padding:12px 22px 18px;background:var(--bg);border-top:1px solid var(--line)}.act .btn{flex:1;padding-inline:6px}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#edone{width:100%;margin-top:14px}
+#toast{position:fixed;inset:auto 0 18px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 18px;display:flex;align-items:center;gap:12px;font-weight:500}
+#toast[hidden]{display:none}#toast button{min-height:44px;border:0;background:none;font-weight:700;text-decoration:underline}
+</style>
+<dialog id="ed" aria-labelledby="edh"><form id="edf">
+<h2 id="edh"></h2><p class="hint" id="eorig"></p>
+<button type="button" class="btn" id="edone" autofocus></button>
+<div id="edplan">
+<label for="etype">Tipo</label><select id="etype"></select>
+<label for="ekm">Chilometri</label><div class="km"><button type="button" class="btn" id="eminus" aria-label="Mezzo chilometro in meno">−</button><input id="ekm" inputmode="decimal" autocomplete="off"><button type="button" class="btn" id="eplus" aria-label="Mezzo chilometro in più">+</button></div>
+<p class="lab">Giorno</p><div class="pick" id="epick"></div><p class="hint" id="ehint"></p>
+<label for="edate">Oppure un'altra data</label><input type="date" id="edate" min="2026-12-21" max="2027-03-13">
+</div>
+<div class="act"><button type="button" class="btn" id="edel">Elimina</button><button type="button" class="btn" id="ecancel">Annulla</button><button class="btn pri" id="esave">Salva</button></div>
+</form></dialog>
+<div id="toast" hidden role="status"><span></span><button>Annulla</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const T={easy:'Easy',tempo:'Tempo',rip:'Ripetute',test:'Test',lungo:'Lungo',gara:'Gara'};
+const G=['lun','mar','mer','gio','ven','sab','dom'],D0=Date.UTC(2026,11,21),DAY=864e5,RACE=83;
+const iso=n=>new Date(D0+n*DAY).toISOString().slice(0,10);
+const idx=s=>Math.round((Date.parse(s+'T00:00:00Z')-D0)/DAY);
+const lab=(n,o)=>new Date(D0+n*DAY).toLocaleDateString('it-IT',{timeZone:'UTC',...o});
+const now=()=>{const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-D0)/DAY)};
+const f=n=>(Math.round(n*10)/10).toLocaleString('it-IT');
+// Settimane: numero, fase, corse [giorno 0=lun, tipo, km, quarta corsa]
+const W=[
+[6,'Carico',[[1,'easy',5],[4,'easy',9],[6,'lungo',17]]],
+[7,'Carico',[[1,'tempo',6],[4,'easy',8],[6,'lungo',20]]],
+[8,'Scarico',[[1,'test',6],[2,'easy',8,1],[4,'easy',6],[6,'lungo',10]]],
+[9,'Carico',[[1,'tempo',7.5],[4,'easy',7],[6,'lungo',23]]],
+[10,'Carico',[[1,'easy',7],[2,'easy',3,1],[4,'easy',9],[6,'lungo',26]]],
+[11,'Carico',[[1,'rip',7.3],[4,'easy',8],[6,'lungo',30]]],
+[12,'Scarico',[[1,'tempo',5],[2,'easy',10,1],[4,'easy',6.5],[6,'lungo',15]]],
+[13,'Carico',[[1,'rip',7.5],[4,'easy',8],[6,'lungo',34]]],
+[14,'Carico',[[1,'easy',11],[2,'easy',4,1],[4,'easy',11],[6,'lungo',31]]],
+[15,'Tapering',[[1,'tempo',6.5],[4,'easy',10],[6,'lungo',21.1]]],
+[16,'Tapering',[[1,'tempo',6],[4,'easy',8],[6,'lungo',13]]],
+[17,'Gara',[[1,'easy',5],[4,'easy',4],[6,'gara',42.2]]]];
+const BASE={};
+W.forEach(([n,,r],w)=>r.forEach(([d,type,km,extra],i)=>{const id=`w${n}-${i+1}`;BASE[id]={id,date:iso(w*7+d),type,km,done:id==='w6-1',removed:false,extra:!!extra}}));
+let saved={},pend={},db=null,ready=false,undo=null,ed=null,tt;
+const clean=(id,d)=>{const b=BASE[id]||{id,date:'',type:'easy',km:0,done:false,removed:false};
+ const r={...b};if(!d)return r;
+ if(/^\d{4}-\d\d-\d\d$/.test(d.date)&&idx(d.date)>=0&&idx(d.date)<=RACE)r.date=d.date;
+ if(Object.hasOwn(T,d.type))r.type=d.type;
+ if(Number.isFinite(d.km)&&d.km>=0&&d.km<100)r.km=d.km;
+ r.done=!!d.done;r.removed=!!d.removed||!r.date;return r};
+const one=id=>clean(id,pend[id]||saved[id]);
+const all=()=>[...new Set([...Object.keys(BASE),...Object.keys(saved),...Object.keys(pend)])].map(one).filter(s=>!s.removed);
+const on=n=>all().filter(s=>s.date===iso(n));
+const sum=a=>a.reduce((t,s)=>t+s.km,0);
+
+function render(){
+ const S=all(),t=now(),tot=W.map((_,w)=>S.filter(s=>Math.floor(idx(s.date)/7)===w)),km=tot.map(sum),mx=Math.max(...km,1);
+ $('days').textContent=Math.max(0,RACE-t);$('kmdone').textContent=f(sum(S.filter(s=>s.done)));
+ $('bars').innerHTML=W.map(([n,p],w)=>{const g=sum(tot[w].filter(s=>s.type==='gara')),h=x=>x/mx*78;
+  return `<a href="#s${n}" class="${p==='Scarico'?'low':''}" aria-label="Settimana ${n}, ${p}: ${f(km[w])} km">${Math.round(km[w])}${g?`<i class="g" style="height:${h(g)}%"></i>`:''}<i style="height:${h(km[w]-g)}%"></i><small>${n}</small></a>`}).join('');
+ // progressione: ogni settimana di carico almeno pari alla precedente di carico; tapering sempre in calo
+ let prev=null,bad={};
+ W.forEach(([n,p],w)=>{if(p==='Carico'){if(prev!=null&&km[w]<km[prev]-.05)bad[w]=`Sotto la settimana ${W[prev][0]} (${f(km[prev])} km)`;prev=w}
+  if(p==='Scarico'&&prev!=null&&km[w]>=km[prev])bad[w]=`Non scarica rispetto alla ${W[prev][0]}`;
+  if(p==='Tapering'&&km[w]>=km[w-1])bad[w]=`Non cala rispetto alla ${W[w-1][0]}`});
+ const c=W.map((x,w)=>w).filter(w=>W[w][1]==='Carico'),b=Object.keys(bad);
+ $('verdict').textContent=b.length?`Progressione da rivedere: settiman${b.length>1?'e':'a'} ${b.map(w=>W[w][0]).join(', ')}.`:`Volume in crescita continua nelle settimane di carico, da ${f(km[c[0]])} a ${f(km[c.at(-1)])} km. Scarico alla 8 e alla 12, poi tapering dalla 15.`;
+ $('weeks').innerHTML=W.map(([n,p],w)=>{const a=w*7,dn=sum(tot[w].filter(s=>s.done));
+  return `<section class="wk" id="s${n}"><div class="hd"><h2>Settimana ${n}</h2><p class="d">${lab(a,{day:'numeric',month:'short'})} – ${lab(a+6,{day:'numeric',month:'short'})} · ${p}</p><p class="t num">${f(km[w])} km${dn?` <small>${f(dn)} fatti</small>`:''}</p>${bad[w]?`<p class="warn">${bad[w]}</p>`:''}${n>15?'<p class="d">Distanze proposte</p>':''}</div><div class="days">${G.map((g,i)=>{const d=a+i,r=tot[w].filter(s=>s.date===iso(d));
+   return `<div class="day${d===t?' today':''}" data-d="${d}"><span>${g} ${lab(d,{day:'numeric'})}</span>${r.map(s=>`<button class="slot run${s.done?' done':''}" style="--c:var(--${s.type})" data-id="${s.id}" ${s.type==='gara'?'':'draggable="true"'} aria-label="${T[s.type]} ${f(s.km)} km, ${g} ${lab(d,{day:'numeric',month:'long'})}${s.done?', fatta':''}"><b>${f(s.km)}</b>${s.type==='rip'?'Ripet.':T[s.type]}${s.done?' ✓':''}</button>`).join('')||`<button class="slot" data-new="${d}" aria-label="Riposo, ${g} ${lab(d,{day:'numeric',month:'long'})}. Aggiungi una corsa">Riposo</button>`}</div>`}).join('')}</div></section>`}).join('');
+}
+const status=m=>$('sync').textContent=m;
+function toast(m,u){clearTimeout(tt);$('toast').hidden=false;$('toast').firstChild.textContent=m;$('toast').lastChild.hidden=!u;tt=setTimeout(()=>$('toast').hidden=true,7000)}
+let chain=Promise.resolve();
+function commit(list,msg){
+ if(!ready)return toast('Sto ancora caricando il piano, riprova tra un attimo.');
+ undo=msg?list.map(s=>s.id in saved||s.id in pend||BASE[s.id]?one(s.id):{...s,removed:true}):null;
+ for(const s of list){const {id,date,type,km,done,removed}=s,v={date,type,km,done,removed};pend[id]=v;
+  if(db)chain=chain.then(()=>db.doc('sessions/'+id).set(v)).then(()=>{saved[id]=v;if(pend[id]===v)delete pend[id]},()=>{if(pend[id]===v)delete pend[id];render();toast('Modifica non salvata: serve il permesso di modifica o la connessione.')});
+  else{saved[id]=v;delete pend[id]}}
+ if(!db)try{localStorage.setItem('bcn27',JSON.stringify(saved))}catch{toast('Questo browser non salva le modifiche.')}
+ render();if(msg)toast(msg,true)}
+// sposta: se il giorno è occupato, le due corse si scambiano
+function place(s,d){const from=s.date,out=[{...s,date:iso(d)}];
+ if(from!==iso(d)&&from)on(d).filter(x=>x.id!==s.id).forEach(x=>out.push({...x,date:from}));return out}
+
+function openEd(s,isNew){ed={s:{...s},isNew};$('ekm').value=f(s.km).replace(/\./g,'');draw();if(!$('ed').open)$('ed').showModal()}
+function draw(){const {s,isNew}=ed,d=idx(s.date),g=s.type==='gara',b=BASE[s.id],w=Math.floor(d/7);
+ $('edh').textContent=isNew?'Nuova corsa':T[s.type]+', '+lab(d,{weekday:'long',day:'numeric',month:'long'});
+ $('eorig').textContent=g?'Maratona di Barcellona, 42,2 km':b?`${b.extra?'Quarta corsa aggiunta':'Nel piano'}: ${lab(idx(b.date),{weekday:'short',day:'numeric',month:'short'})}, ${T[b.type]} ${f(b.km)} km`:'';
+ $('edplan').hidden=g;$('edel').hidden=g||isNew;$('esave').hidden=g;
+ $('etype').innerHTML=Object.entries(T).filter(([k])=>k!=='gara').map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('etype').value=s.type;
+ $('epick').innerHTML=G.map((x,i)=>{const n=w*7+i;return `<button type="button" data-d="${n}" aria-pressed="${n===d}" ${n===RACE?'disabled':''}>${x}<br>${lab(n,{day:'numeric'})}</button>`}).join('');
+ $('edate').value=s.date;
+ const o=on(d).filter(x=>x.id!==s.id);
+ $('ehint').textContent=o.length?(isNew?'Quel giorno c’è già una corsa.':`C’è già ${T[o[0].type]} ${f(o[0].km)} km: i due giorni si scambiano.`):'';
+ $('edone').hidden=isNew;$('edone').textContent=s.done?'Segna come da fare':'Segna come fatta'}
+const kmv=()=>{const n=parseFloat($('ekm').value.replace(',','.'));return n>0&&n<100?Math.round(n*10)/10:null};
+const read=()=>{const k=kmv();if(ed.s.type==='gara')return true;if(k==null){$('ekm').focus();$('ehint').textContent='Scrivi i chilometri, da 0,1 a 99.';return false}ed.s.km=k;return true};
+const step=x=>{$('ekm').value=f(Math.max(.5,(kmv()||0)+x))};
+$('eminus').onclick=()=>step(-.5);$('eplus').onclick=()=>step(.5);
+$('etype').onchange=e=>{ed.s.type=e.target.value;draw()};
+$('epick').onclick=e=>{const b=e.target.closest('button');if(b){ed.s.date=iso(+b.dataset.d);draw();$('epick').querySelector('[aria-pressed=true]').focus()}};
+$('edate').onchange=e=>{const n=idx(e.target.value);if(n>=0&&n<RACE)ed.s.date=e.target.value;draw()};
+const save=msg=>{if(!read())return;const cur=ed.isNew?{...ed.s,date:''}:one(ed.s.id);
+ commit(place({...ed.s,date:cur.date},idx(ed.s.date)),msg);$('ed').close()};
+$('edf').onsubmit=e=>{e.preventDefault();save(ed.isNew?'Corsa aggiunta':'Modifica salvata')};
+$('edone').onclick=()=>{ed.s.done=!ed.s.done;save(ed.s.done?'Segnata come fatta':'Segnata come da fare')};
+$('edel').onclick=()=>{commit([{...one(ed.s.id),removed:true}],'Corsa eliminata');$('ed').close()};
+$('ecancel').onclick=()=>$('ed').close();
+$('ed').onclose=()=>ed=null;
+$('ed').onclick=e=>{if(e.target===$('ed')){const r=$('ed').getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)$('ed').close()}};
+$('toast').lastChild.onclick=()=>{const u=undo;$('toast').hidden=true;if(u)commit(u)};
+
+const wk=$('weeks');let drag=null;
+wk.onclick=e=>{const b=e.target.closest('.slot');if(!b)return;if(!ready)return toast('Sto ancora caricando il piano, riprova tra un attimo.');
+ b.dataset.id?openEd(one(b.dataset.id)):openEd({id:'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:iso(+b.dataset.new),type:'easy',km:5,done:false,removed:false},true)};
+const cell=e=>e.target.closest?.('.day');
+wk.ondragstart=e=>{drag=e.target.dataset?.id;e.dataTransfer.setData('text/plain',drag||'');e.dataTransfer.effectAllowed='move'};
+wk.ondragover=e=>{const c=cell(e);wk.querySelector('.over')?.classList.remove('over');if(drag&&c&&+c.dataset.d!==RACE){e.preventDefault();c.classList.add('over')}};
+wk.ondragend=()=>{drag=null;wk.querySelector('.over')?.classList.remove('over')};
+wk.ondrop=e=>{e.preventDefault();const c=cell(e),id=drag;drag=null;if(!c||!id)return;const s=one(id),d=+c.dataset.d;if(idx(s.date)!==d&&d!==RACE)commit(place(s,d),'Corsa spostata');else render()};
+let arm=0;
+$('reset').onclick=()=>{const b=$('reset');if(!arm){b.textContent='Confermi? Giorni e chilometri tornano come all’inizio';arm=setTimeout(()=>{arm=0;b.textContent='Riporta tutto al piano di partenza'},5000);return}
+ clearTimeout(arm);arm=0;b.textContent='Riporta tutto al piano di partenza';
+ const ids=[...new Set([...Object.keys(saved),...Object.keys(pend)])];
+ const l=ids.map(id=>BASE[id]?{...BASE[id],done:one(id).done}:{...one(id),removed:true});if(l.length)commit(l,'Piano ripristinato');else toast('È già il piano di partenza.')};
+
+function local(){try{saved=JSON.parse(localStorage.getItem('bcn27'))||{}}catch{saved={}}ready=true;status('Le modifiche restano salvate in questo browser.');render()}
+async function boot(){
+ if(!window.claude?.use)return local();
+ status('Carico le modifiche salvate…');
+ const slow=setTimeout(()=>status('Il caricamento è lento: per ora vedi il piano di partenza.'),10000);
+ try{db=await window.claude.use('db')}catch{db=null}
+ if(!db){clearTimeout(slow);return local()}
+ db.collection('sessions').onSnapshot(q=>{
+  if(q.metadata?.fromCache&&!ready&&!q.docs.length)return;
+  clearTimeout(slow);const m={};q.docs.forEach(x=>m[x.id]=x.data());saved=m;ready=true;status('Le modifiche si salvano da sole e sono uguali su tutti i dispositivi.');render()
+ },()=>{clearTimeout(slow);status('Non riesco a leggere le modifiche salvate. Ricarica la pagina.')})}
+render();boot();
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({ed:ed&&{...ed,k:$('ekm').value}}));
+hot?.ready?.(d=>{if(d?.ed){openEd(d.ed.s,d.ed.isNew);$('ekm').value=d.ed.k}});
+let day=now();setInterval(()=>{if(now()!==day){day=now();render()}},60000);
+}
+</script>
+</body>
+</html>
