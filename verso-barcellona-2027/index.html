@@ -125,11 +125,11 @@ const f=n=>(Math.round(n*10)/10).toLocaleString('it-IT');
 const W=[
 [6,'Carico',[[1,'easy',5],[4,'easy',9],[6,'lungo',17]]],
 [7,'Carico',[[1,'tempo',6],[4,'easy',8],[6,'lungo',20]]],
-[8,'Scarico',[[1,'test',6],[2,'easy',8,1],[4,'easy',6],[6,'lungo',10]]],
+[8,'Carico',[[1,'easy',6],[2,'easy',3,1],[4,'easy',6],[6,'lungo',21]]],
 [9,'Carico',[[1,'tempo',7.5],[4,'easy',7],[6,'lungo',23]]],
 [10,'Carico',[[1,'easy',7],[2,'easy',3,1],[4,'easy',9],[6,'lungo',26]]],
 [11,'Carico',[[1,'rip',7.3],[4,'easy',8],[6,'lungo',30]]],
-[12,'Scarico',[[1,'tempo',5],[2,'easy',10,1],[4,'easy',6.5],[6,'lungo',15]]],
+[12,'Scarico',[[1,'tempo',5],[2,'easy',6,1],[4,'easy',6.5],[6,'lungo',15]]],
 [13,'Carico',[[1,'rip',7.5],[4,'easy',8],[6,'lungo',34]]],
 [14,'Carico',[[1,'easy',11],[2,'easy',4,1],[4,'easy',11],[6,'lungo',31]]],
 [15,'Tapering',[[1,'tempo',6.5],[4,'easy',10],[6,'lungo',21.1]]],
@@ -160,7 +160,7 @@ function render(){
   if(p==='Scarico'&&prev!=null&&km[w]>=km[prev])bad[w]=`Non scarica rispetto alla ${W[prev][0]}`;
   if(p==='Tapering'&&km[w]>=km[w-1])bad[w]=`Non cala rispetto alla ${W[w-1][0]}`});
  const c=W.map((x,w)=>w).filter(w=>W[w][1]==='Carico'),b=Object.keys(bad);
- $('verdict').textContent=b.length?`Progressione da rivedere: settiman${b.length>1?'e':'a'} ${b.map(w=>W[w][0]).join(', ')}.`:`Volume in crescita continua nelle settimane di carico, da ${f(km[c[0]])} a ${f(km[c.at(-1)])} km. Scarico alla 8 e alla 12, poi tapering dalla 15.`;
+ $('verdict').textContent=b.length?`Progressione da rivedere: settiman${b.length>1?'e':'a'} ${b.map(w=>W[w][0]).join(', ')}.`:`Volume in crescita continua nelle settimane di carico, da ${f(km[c[0]])} a ${f(km[c.at(-1)])} km. Scarico alla 12, poi tapering dalla 15.`;
  $('weeks').innerHTML=W.map(([n,p],w)=>{const a=w*7,dn=sum(tot[w].filter(s=>s.done));
   return `<section class="wk" id="s${n}"><div class="hd"><h2>Settimana ${n}</h2><p class="d">${lab(a,{day:'numeric',month:'short'})} – ${lab(a+6,{day:'numeric',month:'short'})} · ${p}</p><p class="t num">${f(km[w])} km${dn?` <small>${f(dn)} fatti</small>`:''}</p>${bad[w]?`<p class="warn">${bad[w]}</p>`:''}${n>15?'<p class="d">Distanze proposte</p>':''}</div><div class="days">${G.map((g,i)=>{const d=a+i,r=tot[w].filter(s=>s.date===iso(d));
    return `<div class="day${d===t?' today':''}" data-d="${d}"><span>${g} ${lab(d,{day:'numeric'})}</span>${r.map(s=>`<button class="slot run${s.done?' done':''}" style="--c:var(--${s.type})" data-id="${s.id}" ${s.type==='gara'?'':'draggable="true"'} aria-label="${T[s.type]} ${f(s.km)} km, ${g} ${lab(d,{day:'numeric',month:'long'})}${s.done?', fatta':''}"><b>${f(s.km)}</b>${s.type==='rip'?'Ripet.':T[s.type]}${s.done?' ✓':''}</button>`).join('')||`<button class="slot" data-new="${d}" aria-label="Riposo, ${g} ${lab(d,{day:'numeric',month:'long'})}. Aggiungi una corsa">Riposo</button>`}</div>`}).join('')}</div></section>`}).join('');
